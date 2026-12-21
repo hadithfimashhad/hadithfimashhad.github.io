@@ -1000,8 +1000,7 @@
     /* h31: instagram direct link not yet confirmed — omitted so it falls back to the channel page */
     "h31": { facebook:"https://www.facebook.com/reel/1870293037343750/", tiktok:"https://www.tiktok.com/@hadithfimashhad/video/7721142033376627976", youtube:"https://www.youtube.com/shorts/ptyYBNpOn4c", telegram:"https://t.me/hadithfimashhad/94" },
     "h32": { facebook:"https://www.facebook.com/reel/2401871347303385/", instagram:"https://www.instagram.com/hadithfimashhad/reel/DhJeQoWy0sV/", tiktok:"https://www.tiktok.com/@hadithfimashhad/video/7721157185274776833", youtube:"https://www.youtube.com/shorts/QkQMgj-GBMg", telegram:"https://t.me/hadithfimashhad/96" },
-    /* h33: not published on Facebook yet — omitted so it falls back to the channel page */
-    "h33": { instagram:"https://www.instagram.com/hadithfimashhad/reel/DhLu05nSgNc/", tiktok:"https://www.tiktok.com/@hadithfimashhad/video/7721480302194887943", youtube:"https://www.youtube.com/shorts/iH7mxaPAaBg", telegram:"https://t.me/hadithfimashhad/100" }
+    "h33": { facebook:"https://www.facebook.com/reel/29184678427901278/", instagram:"https://www.instagram.com/hadithfimashhad/reel/DhLu05nSgNc/", tiktok:"https://www.tiktok.com/@hadithfimashhad/video/7721480302194887943", youtube:"https://www.youtube.com/shorts/iH7mxaPAaBg", telegram:"https://t.me/hadithfimashhad/100" }
   };
   function episodeUrl(epKey, platform){
     var links = EPISODE_LINKS[epKey];
@@ -1127,14 +1126,8 @@
   function watchButtonsHTML(ep){
     return orderedPlatforms().map(function(p){
       var primary = (p.id === chosenPlatform);
-      /* h33 is not on Facebook yet: its button opens the channel page, say so */
-      var channelPageOnly = (ep.key === "h33" && p.id === "facebook");
-      var label = channelPageOnly
-        ? (primary ? "▶ افتح صفحة القناة على " + p.name : "صفحة القناة على " + p.name)
-        : (primary ? ("▶ شاهد على " + p.name) : p.name);
-      var aria = channelPageOnly
-        ? "افتح صفحة القناة على " + p.name + " — الحلقة لسه ما نزلتش هناك"
-        : "شاهد «" + esc(ep.title) + "» على " + p.name;
+      var label = primary ? ("▶ شاهد على " + p.name) : p.name;
+      var aria = "شاهد «" + esc(ep.title) + "» على " + p.name;
       return '<a class="plat-btn'+(primary?" primary":"")+'" href="'+episodeUrl(ep.key, p)+'" target="_blank" rel="noopener" '+
         'aria-label="'+aria+'">'+p.icon+label+'</a>';
     }).join("");
@@ -1174,13 +1167,8 @@
     if (p){
       watchBtn.href = episodeUrl("h33", p); playBtn.href = episodeUrl("h33", p);
       watchBtn.onclick = null; playBtn.onclick = null;
-      /* h33 is not on Facebook yet: the button opens the channel page, say so */
-      var channelPageOnly = (p.id === "facebook");
-      document.getElementById("watchNowLabel").textContent =
-        channelPageOnly ? "افتح صفحة القناة على فيسبوك" : "شاهد الآن";
-      var heroAria = channelPageOnly
-        ? "افتح صفحة القناة على فيسبوك — الحلقة لسه ما نزلتش هناك"
-        : "شاهد حلقة اليوم على " + p.name;
+      document.getElementById("watchNowLabel").textContent = "شاهد الآن";
+      var heroAria = "شاهد حلقة اليوم على " + p.name;
       watchBtn.setAttribute("aria-label", heroAria);
       playBtn.setAttribute("aria-label", heroAria);
     } else {
