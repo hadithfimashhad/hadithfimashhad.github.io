@@ -1011,8 +1011,7 @@
     "h36": { facebook:"https://www.facebook.com/hadithfimashhad/reel/1170706575680684/", instagram:"https://www.instagram.com/hadithfimashhad/reel/DhQ04RYyVCj/", tiktok:"https://www.tiktok.com/@hadithfimashhad/video/7722211624550960392", youtube:"https://www.youtube.com/shorts/eTSHgidQTAc", telegram:"https://t.me/hadithfimashhad/109" },
     /* h37: instagram direct link not yet verified — omitted so it falls back to the channel page */
     "h37": { facebook:"https://www.facebook.com/reel/4676845912602935/", tiktok:"https://www.tiktok.com/@hadithfimashhad/video/7722288534056488244", youtube:"https://www.youtube.com/shorts/8HRkbrdwaSg", telegram:"https://t.me/hadithfimashhad/111" },
-    /* h38: facebook not yet posted and instagram unverifiable (2026-12-23) — omitted so they fall back to the channel page, labelled not-yet-posted */
-    "h38": { tiktok:"https://www.tiktok.com/@hadithfimashhad/video/7722511838864362759", youtube:"https://www.youtube.com/shorts/CmYvj5NSKC8", telegram:"https://t.me/hadithfimashhad/113" }
+    "h38": { facebook:"https://www.facebook.com/reel/995269216739905/", instagram:"https://www.instagram.com/hadithfimashhad/reel/DhS9ABTyEZj/", tiktok:"https://www.tiktok.com/@hadithfimashhad/video/7722511838864362759", youtube:"https://www.youtube.com/shorts/CmYvj5NSKC8", telegram:"https://t.me/hadithfimashhad/113" }
   };
   function episodeUrl(epKey, platform){
     var links = EPISODE_LINKS[epKey];
@@ -1186,7 +1185,6 @@
     if (p){
       watchBtn.href = episodeUrl("h38", p); playBtn.href = episodeUrl("h38", p);
       watchBtn.onclick = null; playBtn.onclick = null;
-      /* facebook/instagram direct links are not posted/verified yet */
       var heroNotYet = !(EPISODE_LINKS.h38 && EPISODE_LINKS.h38[p.id]);
       document.getElementById("watchNowLabel").textContent =
         heroNotYet ? ("لسه ما نزلش على " + p.name) : "شاهد الآن";
